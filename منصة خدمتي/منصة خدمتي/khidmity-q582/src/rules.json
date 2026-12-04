@@ -1,0 +1,65 @@
+{
+  "collections": {
+    "orders": {
+      "create": { "by": "signed-in", "in": "any", "require": { "customerId": "$caller", "status": "pending" } },
+      "update": [
+        {
+          "by": "admins",
+          "when": { "customerId": { "ne": "$caller" } },
+          "to": { "status": ["pending", "in_progress", "completed", "cancelled"] }
+        },
+        { "by": "owner", "fields": ["reminderDeadline", "providerEmail"] }
+      ],
+      "delete": [{ "by": "owner" }]
+    },
+    "providers": {
+      "create": { "by": "signed-in", "require": { "providerUserId": "$caller" } },
+      "update": [
+        {
+          "by": "creator",
+          "fields": ["name", "serviceId", "serviceName", "description", "phone", "notifyEmail", "startingPrice", "available", "regionId"]
+        }
+      ],
+      "delete": [{ "by": "owner" }]
+    },
+    "regions": {
+      "create": { "by": "owner" },
+      "update": [{ "by": "owner", "fields": ["name", "sortOrder", "active", "regionId"] }],
+      "delete": [{ "by": "owner" }]
+    },
+    "services": {
+      "create": { "by": "owner" },
+      "update": [
+        { "by": "owner", "fields": ["name", "tagline", "description", "iconKey", "gradient", "sortOrder", "active", "serviceId"] }
+      ],
+      "delete": [{ "by": "owner" }]
+    },
+    "reviews": {
+      "create": { "by": "admins", "in": "any", "require": { "status": "open", "rating": null } },
+      "update": [
+        {
+          "by": "signed-in",
+          "when": { "customerId": "$caller", "status": "open" },
+          "fields": ["rating", "comment", "customerName"],
+          "to": { "status": ["done"] }
+        }
+      ],
+      "delete": [{ "by": "owner" }],
+      "freeze": { "status": "done" },
+      "bounds": { "rating": { "min": 1, "max": 5 } },
+      "stamp": { "reviewedAt": { "value": "now", "on": { "status": "done" } } },
+      "history": true
+    },
+    "provider_reactions": {
+      "create": { "by": "signed-in", "require": { "userId": "$caller", "active": false } },
+      "update": [{ "by": "creator", "fields": ["active"] }],
+      "delete": [{ "by": "owner" }]
+    },
+    "reaction_counts": {
+      "create": { "by": "signed-in", "require": { "count": 0 } },
+      "update": [{ "by": "owner", "add": { "count": [1, -1] } }],
+      "delete": [{ "by": "owner" }],
+      "bounds": { "count": { "min": 0 } }
+    }
+  }
+}

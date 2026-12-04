@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  overscroll-behavior: none;
+}
+
+:root {
+  --color-bg: 246 248 247;        /* very light green-tinted white */
+  --color-primary: 5 150 105;     /* emerald-600 */
+  --color-secondary: 245 158 11;  /* amber-500 */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  background: rgb(var(--color-bg));
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Cairo', sans-serif;
+}
+
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; }
+
+/* ── Motion ── */
+@keyframes wk-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: wk-fade-up .5s cubic-bezier(.22,.61,.36,1) both; }
+
+@keyframes wk-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in { animation: wk-fade-in .35s ease both; }
+
+@keyframes wk-pop {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-pop { animation: wk-pop .3s ease both; }
+
+@keyframes wk-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up { animation: wk-slide-up .35s cubic-bezier(.22,.61,.36,1) both; }
+
+/* ── صفحة مقدّم الخدمة ── */
+@keyframes wk-tab-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.animate-tab-in { animation: wk-tab-in .42s cubic-bezier(.22,.61,.36,1) both; }
+
+@keyframes wk-cover-drift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1.0); }
+}
+.animate-cover { animation: wk-cover-drift 1.6s cubic-bezier(.22,.61,.36,1) both; }
+
+@keyframes wk-zoom-in {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-zoom-in { animation: wk-zoom-in .32s cubic-bezier(.22,.61,.36,1) both; }
+
+@keyframes wk-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.animate-grow-x { transform-origin: right; animation: wk-grow-x .8s cubic-bezier(.22,.61,.36,1) both; }
